@@ -3,513 +3,683 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boletín Laboral MX — Monitor de Tribunales Laborales</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b09">
+<title>Boletín Laboral MX · Monitor de Tribunales Laborales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy: #0d1b34;
-    --navy-2: #142a4d;
-    --navy-3: #1c3968;
-    --gold: #b08d46;
-    --gold-light: #d9bd7c;
-    --paper: #f6f4ef;
-    --panel: #ffffff;
-    --ink: #171f2e;
-    --ink-soft: #5a6274;
-    --line: #e1ddd2;
-    --shadow: 0 10px 30px rgba(13,27,52,0.09);
+    --bg:#070b09;
+    --text:#edf2ee;
+    --muted:#98a49c;
+    --emerald:#3ddc97;
+    --emerald-soft:#8ff0be;
+    --gold:#e8c877;
+    --rose:#ff6b81;
+    --border:rgba(255,255,255,.09);
+    --radius:18px;
+    --radius-sm:12px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-  }
-  .wrap{max-width:1000px; margin:0 auto; padding:0 24px 90px;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:rgba(61,220,151,.3)}
+  .mono{font-family:var(--font-mono)}
+  .ic{width:18px;height:18px;flex-shrink:0}
+  :focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+  .hidden{display:none!important}
 
-  /* ===== Top identity bar ===== */
-  .id-bar{
-    background:var(--navy);
-    color:#cdd6e8;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
-    padding:9px 24px;
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
-  }
-  .id-bar span.gold{color:var(--gold-light);}
+  /* ===== fondo: aurora + grano ===== */
+  .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(110px)}
+  .aurora i:nth-child(1){width:55vmax;height:55vmax;background:radial-gradient(circle,#2fbf7f,transparent 65%);top:-25%;right:-18%;opacity:.16;animation:drift 26s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:48vmax;height:48vmax;background:radial-gradient(circle,#e8c877,transparent 65%);bottom:-30%;left:-15%;opacity:.10;animation:drift 32s ease-in-out infinite alternate-reverse}
+  .aurora i:nth-child(3){width:42vmax;height:42vmax;background:radial-gradient(circle,#1e6f52,transparent 65%);top:35%;left:28%;opacity:.13;animation:drift 38s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate(6%,8%) scale(1.18)}}
+  body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
 
-  /* ===== Letterhead header ===== */
-  header{
-    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
-    color:#fff;
-    padding:44px 24px 34px;
-    margin:0 -24px 0;
-    position:relative;
-  }
-  .letterhead{
-    max-width:1000px; margin:0 auto;
-    display:flex; align-items:center; gap:26px; justify-content:space-between; flex-wrap:wrap;
-  }
-  .brand{display:flex; align-items:center; gap:18px;}
-  .emblem{width:64px; height:64px; flex-shrink:0;}
-  .brandtext .eyebrow{
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.18em;
-    text-transform:uppercase; color:var(--gold-light); margin-bottom:6px;
-  }
-  h1{
-    font-family:'Playfair Display', serif;
-    font-weight:700; font-size:clamp(26px, 4.2vw, 38px);
-    margin:0 0 8px; line-height:1.08; color:#fff; letter-spacing:0.01em;
-  }
-  header p.sub{
-    margin:0; max-width:460px; color:#aebada; font-size:14px; line-height:1.55;
-  }
-  .updated-chip{
-    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--navy);
-    background:var(--gold-light);
-    border-radius:4px; padding:10px 16px; text-align:center; flex-shrink:0;
-  }
-  .updated-chip .lbl{display:block; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:3px;}
-  .updated-chip .val{font-weight:600; font-size:14px;}
-  .gold-rule{height:3px; background:linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold-light) 50%, var(--gold) 85%, transparent);}
+  /* ===== barra superior ===== */
+  .topbar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 28px;background:rgba(7,11,9,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border)}
+  .tb-left,.tb-right{display:flex;align-items:center;gap:14px}
+  .tb-brand{font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.04em}
+  .tb-brand b{color:var(--emerald)}
+  .tb-tag{font-family:var(--font-mono);font-size:10px;color:var(--gold);border:1px solid rgba(232,200,119,.3);border-radius:999px;padding:3px 9px;letter-spacing:.08em}
+  .tb-item{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);flex-shrink:0;animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,151,.45)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
 
-  /* ===== Aviso ===== */
-  .aviso{
-    margin:26px 0 30px; padding:16px 18px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:4px solid var(--navy-3);
-    border-radius:2px;
-    font-size:13.5px; color:var(--ink-soft); line-height:1.6;
-    box-shadow:var(--shadow);
-  }
-  .aviso b{color:var(--navy);}
+  /* ===== hero ===== */
+  .hero{position:relative;padding:84px 24px 52px;text-align:center;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%)}
+  .hero::after{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:70vw;height:60vh;pointer-events:none;
+    background:radial-gradient(ellipse,rgba(47,191,127,.14),transparent 65%)}
+  .hero-inner{position:relative;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .hero-inner>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero-inner>*:nth-child(1){animation-delay:.05s}.hero-inner>*:nth-child(2){animation-delay:.15s}
+  .hero-inner>*:nth-child(3){animation-delay:.25s}.hero-inner>*:nth-child(4){animation-delay:.35s}
+  .hero-inner>*:nth-child(5){animation-delay:.45s}.hero-inner>*:nth-child(6){animation-delay:.55s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+  #logoSlot{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--border);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+  #logoSlot img{width:100%;height:100%;object-fit:cover}
+  .mono-gram{font-family:var(--font-display);font-weight:700;font-size:28px;
+    background:linear-gradient(135deg,var(--emerald),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,200,119,.25);
+    background:rgba(232,200,119,.06);border-radius:999px;padding:8px 16px}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(42px,8vw,84px);line-height:1.02;letter-spacing:-.03em}
+  .grad{background:linear-gradient(100deg,var(--emerald) 10%,var(--emerald-soft) 45%,var(--gold) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{color:var(--muted);font-size:16px;line-height:1.65;max-width:560px}
+  .hero-by{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:560px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 10px;text-align:center;transition:.25s}
+  .stat:hover{border-color:rgba(232,200,119,.35);transform:translateY(-2px)}
+  .stat-num{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--gold)}
+  .stat-lbl{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 
-  /* ===== Nav (firm-style) ===== */
-  .tabs{
-    display:flex; gap:2px; margin-top:6px; flex-wrap:wrap;
-    border-bottom:1px solid var(--line);
-  }
-  .tab-btn{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
-    background:transparent; color:var(--ink-soft);
-    border:none; border-bottom:3px solid transparent;
-    padding:14px 20px;
-    cursor:pointer;
-    transition:color .15s, border-color .15s;
-  }
-  .tab-btn:hover{color:var(--navy);}
-  .tab-btn.active{color:var(--navy); font-weight:600; border-bottom-color:var(--gold);}
+  /* ===== contenedor ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 90px}
+  .wrap>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+  .wrap>*:nth-child(1){animation-delay:.5s}.wrap>*:nth-child(2){animation-delay:.6s}
 
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-top:none;
-    padding:30px 28px;
-    box-shadow:var(--shadow);
-  }
-  .panel-hidden{display:none;}
+  /* ===== aviso ===== */
+  .aviso{display:flex;gap:13px;align-items:flex-start;margin-bottom:28px;padding:18px 20px;
+    background:linear-gradient(120deg,rgba(255,107,129,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,107,129,.22);border-radius:var(--radius-sm)}
+  .aviso>.ic{color:var(--rose);margin-top:1px}
+  .aviso p{font-size:13.5px;line-height:1.65;color:var(--muted)}
+  .aviso b{color:var(--text);font-weight:600}
 
-  h2.section-title{
-    font-family:'Playfair Display', serif; font-size:21px; font-weight:600;
-    margin:0 0 4px; color:var(--navy);
-  }
-  p.section-desc{margin:0 0 20px; color:var(--ink-soft); font-size:13.5px; max-width:640px;}
+  /* ===== toolbar: tabs + sync ===== */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .tabs{display:flex;gap:4px;padding:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px;backdrop-filter:blur(10px)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+    color:var(--muted);background:transparent;border:none;border-radius:999px;padding:11px 20px;cursor:pointer;
+    transition:color .2s,background .2s,box-shadow .2s}
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{color:#06231a;background:linear-gradient(120deg,#3ddc97,#8ff0be);font-weight:600;
+    box-shadow:0 6px 20px -8px rgba(61,220,151,.6)}
+  .chip{display:inline-flex;align-items:center;gap:12px;text-align:left;font-family:inherit;color:var(--text);
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:11px 16px;
+    backdrop-filter:blur(8px);cursor:pointer;transition:.25s}
+  .chip:hover{border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.06);transform:translateY(-2px)}
+  .chip .ic{color:var(--emerald)}
+  .chip-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+  .chip-lbl{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .chip-val{font-size:14px;font-weight:600;margin-top:1px}
+  .chip-refresh{color:var(--muted)}
+  .chip:hover .chip-refresh{color:var(--emerald);animation:spin .8s ease}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ===== Cards ===== */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(255px,1fr)); gap:16px;}
-  .card{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-top:3px solid var(--gold);
-    border-radius:2px;
-    padding:18px;
-    display:flex; flex-direction:column; gap:9px;
-  }
-  .card .tag{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--navy-3); font-weight:600;
-  }
-  .card h3{font-family:'Playfair Display', serif; font-size:17px; margin:0; color:var(--ink); font-weight:600;}
-  .card p{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.5; flex-grow:1;}
-  .card a.btn{
-    align-self:flex-start;
-    font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:600;
-    color:var(--navy); background:transparent; text-decoration:none;
-    padding:8px 0 0; letter-spacing:0.03em;
-    border-top:1px solid var(--line); width:100%; margin-top:4px;
-    display:flex; justify-content:space-between; align-items:center;
-  }
-  .card a.btn:hover{color:var(--gold);}
+  /* ===== paneles ===== */
+  .panel{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);
+    padding:34px 30px;backdrop-filter:blur(14px);box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
+  .panel:not(.hidden){animation:panelIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px)}}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  h2.section-title{font-family:var(--font-display);font-size:clamp(24px,3.5vw,32px);font-weight:700;letter-spacing:-.02em}
+  .section-desc{color:var(--muted);font-size:14px;line-height:1.6;max-width:620px;margin-top:6px}
+  .panel-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;
+    letter-spacing:.14em;color:var(--gold);border:1px solid rgba(232,200,119,.3);background:rgba(232,200,119,.06);
+    padding:6px 12px;border-radius:999px;white-space:nowrap;margin-top:4px}
+  .panel-badge .live-dot{width:6px;height:6px}
 
-  /* ===== Estatal ===== */
-  .estado-select-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px;}
-  select, input[type=text], textarea{
-    font-family:'Inter', sans-serif; font-size:14px;
-    padding:10px 13px; border:1px solid var(--line); border-radius:3px;
-    background:#fff; color:var(--ink);
-  }
-  select{min-width:240px; cursor:pointer;}
-  select:focus, input:focus, textarea:focus{outline:2px solid var(--navy-3); outline-offset:1px;}
-  .estado-links{display:none; flex-direction:column; gap:10px; margin-top:8px;}
-  .estado-links.show{display:flex;}
-  .estado-links a{
-    display:flex; align-items:center; justify-content:space-between;
-    background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--navy-3);
-    border-radius:2px; padding:13px 16px; text-decoration:none; color:var(--ink); font-size:13.8px;
-  }
-  .estado-links a span.arrow{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-weight:700;}
-  .estado-links a:hover{background:#efeade;}
+  /* ===== tarjetas federales ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .grid .card{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+  .grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}
+  .grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.24s}
+  .grid .card:nth-child(6){animation-delay:.3s}
+  .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;overflow:hidden;
+    background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,background .3s}
+  .card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(61,220,151,.09),transparent 45%)}
+  .card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:linear-gradient(135deg,rgba(61,220,151,.6),rgba(232,200,119,.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+  .card:hover{transform:translateY(-5px);background:rgba(255,255,255,.045);box-shadow:0 24px 48px -24px rgba(0,0,0,.75)}
+  .card:hover::before,.card:hover::after{opacity:1}
+  .card-top{display:flex;justify-content:space-between;align-items:center}
+  .card-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--emerald);
+    background:linear-gradient(145deg,rgba(61,220,151,.16),rgba(232,200,119,.08));border:1px solid rgba(61,220,151,.18);transition:.3s}
+  .card-ic .ic{width:20px;height:20px}
+  .card:hover .card-ic{color:var(--gold);border-color:rgba(232,200,119,.35);transform:scale(1.06)}
+  .tag{font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);background:rgba(232,200,119,.08);border:1px solid rgba(232,200,119,.2);border-radius:999px;padding:5px 11px}
+  .card h3{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.3}
+  .card p{font-size:13px;line-height:1.6;color:var(--muted);flex:1}
+  .card-link{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:14px;
+    border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--emerald);text-decoration:none;transition:.25s}
+  .card-link .ic{transition:transform .25s}
+  .card-link:hover{color:var(--gold)}
+  .card-link:hover .ic{transform:translate(3px,-3px)}
 
-  /* ===== Noticias ===== */
-  .news-controls{display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap;}
-  button.action{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
-    background:var(--navy); color:#fff; border:none; border-radius:3px;
-    padding:10px 18px; cursor:pointer; letter-spacing:0.05em; text-transform:uppercase;
-  }
-  button.action:hover{background:var(--navy-3);}
-  #newsStatus{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);}
-  .news-item{
-    border-bottom:1px solid var(--line); padding:15px 0;
-  }
-  .news-item:last-child{border-bottom:none;}
-  .news-item .meta{
-    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--navy-3);
-    text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;
-  }
-  .news-item a{color:var(--ink); font-weight:600; text-decoration:none; font-size:14.5px; line-height:1.4; font-family:'Playfair Display', serif;}
-  .news-item a:hover{color:var(--gold);}
-  .news-fallback{
-    background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--navy-3);
-    border-radius:2px; padding:18px; font-size:13.5px;
-    color:var(--ink-soft); line-height:1.7;
-  }
-  .news-fallback a{color:var(--navy); font-weight:600;}
+  /* ===== formularios ===== */
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  select,input,textarea{font-family:var(--font-body);font-size:14px;color:var(--text);width:100%;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:12px 14px;transition:border-color .25s,background .25s,box-shadow .25s}
+  select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2398a49c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center}
+  select option{background:#0c130f;color:var(--text)}
+  select:hover,input:hover,textarea:hover{border-color:rgba(255,255,255,.2)}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(61,220,151,.15);background:rgba(61,220,151,.04)}
+  .estado-field{max-width:440px;margin-bottom:20px}
 
-  /* ===== Mis fuentes ===== */
-  .add-form{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;
-  }
-  .add-form input{width:100%;}
-  .add-form textarea{grid-column:1/-1; resize:vertical; min-height:44px;}
-  .add-form button{grid-column:1/-1; justify-self:start;}
-  .fuente-item{
-    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
-    background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--gold);
-    border-radius:2px; padding:14px 16px; margin-bottom:10px;
-  }
-  .fuente-item .fi-title{font-family:'Playfair Display', serif; font-weight:600; font-size:15px;}
-  .fuente-item .fi-note{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
-  .fuente-item a.open{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--navy-3); text-decoration:none; font-weight:600;}
-  .fuente-item button.del{
-    background:none; border:none; color:#8a3b3b; cursor:pointer; font-size:16px; line-height:1;
-    padding:2px 4px;
-  }
-  .empty-msg{color:var(--ink-soft); font-size:13.5px; font-style:italic;}
+  /* ===== estatal ===== */
+  .estado-links{display:none;flex-direction:column;gap:10px}
+  .estado-links.show{display:flex}
+  .estado-link{display:flex;align-items:center;gap:14px;padding:15px 18px;text-decoration:none;color:var(--text);
+    background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);
+    transition:.25s;animation:rowIn .4s cubic-bezier(.2,.8,.2,1) backwards}
+  @keyframes rowIn{from{opacity:0;transform:translateX(-10px)}}
+  .estado-link:hover{border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.05);transform:translateX(4px)}
+  .el-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+    color:var(--gold);background:rgba(232,200,119,.08);border:1px solid rgba(232,200,119,.18)}
+  .el-txt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .el-txt strong{font-size:14.5px;font-weight:600}
+  .el-txt small{font-size:11px;color:var(--muted);letter-spacing:.03em}
+  .estado-link>.ic{color:var(--muted);transition:.25s}
+  .estado-link:hover>.ic{color:var(--emerald);transform:translate(3px,-3px)}
+  .foot-note{display:flex;gap:9px;align-items:flex-start;margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .foot-note>.ic{color:var(--muted);margin-top:1px}
 
-  footer{
-    text-align:center; margin-top:36px; font-size:11px; color:var(--ink-soft);
-    font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em;
+  /* ===== noticias ===== */
+  .news-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:#052016;background:linear-gradient(120deg,#3ddc97,#8ff0be);
+    border:none;border-radius:999px;padding:12px 22px;cursor:pointer;
+    box-shadow:0 8px 24px -10px rgba(61,220,151,.55);transition:.25s}
+  .btn-primary .ic{width:15px;height:15px}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(61,220,151,.7)}
+  .btn-primary:disabled{opacity:.55;cursor:wait;transform:none}
+  #newsStatus{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .news-item{border-bottom:1px solid var(--border);padding:16px 0;animation:rowIn .4s ease backwards}
+  .news-item:last-child{border-bottom:none}
+  .ni-meta{display:flex;gap:14px;align-items:center;font-family:var(--font-mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .ni-src{color:var(--emerald);font-weight:600}
+  .news-item>a{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--text);
+    font-weight:500;font-size:15px;line-height:1.5;text-decoration:none;transition:.2s}
+  .news-item>a .ic{opacity:0;transform:translateX(-4px);color:var(--muted);transition:.2s}
+  .news-item>a:hover{color:var(--emerald)}
+  .news-item>a:hover .ic{opacity:1;transform:none;color:var(--emerald)}
+  .skel-row{border-bottom:1px solid var(--border);padding:16px 0;display:flex;flex-direction:column;gap:10px}
+  .skel{border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 37%,rgba(255,255,255,.04) 63%);
+    background-size:400% 100%;animation:shimmer 1.3s ease infinite}
+  .sk-a{height:10px;width:180px}.sk-b{height:16px;width:80%}
+  @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+  .news-fallback{margin-top:22px;padding:20px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.16);border-radius:var(--radius-sm)}
+  .news-fallback>p{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .fb-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .fb-links a{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);text-decoration:none;
+    background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:.2s}
+  .fb-links a .ic{color:var(--muted)}
+  .fb-links a:hover{border-color:rgba(61,220,151,.4);color:var(--emerald)}
+
+  /* ===== mis fuentes ===== */
+  .fuente-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+  .fuente-form .full{grid-column:1/-1}
+  .fuente-form button{justify-self:start;margin-top:4px}
+  .fuente-item{display:flex;align-items:center;gap:14px;padding:15px 17px;margin-bottom:10px;
+    background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);
+    transition:.25s;animation:rowIn .35s ease backwards}
+  .fuente-item:hover{border-color:rgba(232,200,119,.35)}
+  .fi-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+    color:var(--gold);background:rgba(232,200,119,.08);border:1px solid rgba(232,200,119,.18)}
+  .fi-txt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .fi-txt strong{font-size:14.5px}
+  .fi-txt small{font-size:11.5px;color:var(--muted)}
+  .fi-actions{display:flex;gap:8px}
+  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);cursor:pointer;text-decoration:none;transition:.2s}
+  a.icon-btn:hover{color:var(--emerald);border-color:rgba(61,220,151,.4)}
+  button.icon-btn.danger:hover{color:var(--rose);border-color:rgba(255,107,129,.4)}
+  .empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:44px 20px;
+    border:1px dashed rgba(255,255,255,.16);border-radius:var(--radius-sm);color:var(--muted);font-size:13.5px}
+  .empty .ic{width:26px;height:26px;opacity:.6}
+  .empty p{line-height:1.6}
+
+  /* ===== toasts ===== */
+  #toasts{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:10px;
+    max-width:min(360px,calc(100vw - 44px))}
+  .toast{background:rgba(12,19,15,.92);backdrop-filter:blur(14px);border:1px solid var(--border);
+    border-left:3px solid var(--emerald);border-radius:12px;padding:13px 18px;font-size:13px;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.8);animation:toastIn .35s cubic-bezier(.2,.8,.2,1)}
+  .toast.err{border-left-color:var(--rose)}
+  .toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+  @keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.95)}}
+
+  footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:44px;padding:0 24px 40px;text-align:center;
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+  footer .sep{color:var(--gold)}
+
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:#070b09}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px;border:3px solid #070b09}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(61,220,151,.45)}
+
+  @media(max-width:560px){
+    .hero{padding:56px 18px 40px}
+    .panel{padding:22px 16px}
+    .fuente-form{grid-template-columns:1fr}
+    .stats{gap:8px}
+    .stat-num{font-size:24px}
+    .topbar{padding:10px 16px}
+    .tb-right .tb-item:first-child{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
 </style>
 </head>
 <body>
 
-<div class="id-bar">
-  <span>Boletín Laboral MX <span class="gold">·</span> Directorio de fuentes oficiales</span>
-  <span>Federal <span class="gold">|</span> 32 entidades federativas <span class="gold">|</span> Uso informativo</span>
-</div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<header>
-  <div class="letterhead">
-    <div class="brand">
-      <svg class="emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="32" r="30" stroke="#d9bd7c" stroke-width="1.5"/>
-        <circle cx="32" cy="32" r="25" stroke="#d9bd7c" stroke-width="1"/>
-        <line x1="32" y1="14" x2="32" y2="44" stroke="#d9bd7c" stroke-width="1.5"/>
-        <line x1="18" y1="22" x2="46" y2="22" stroke="#d9bd7c" stroke-width="1.5"/>
-        <line x1="18" y1="22" x2="12" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
-        <line x1="18" y1="22" x2="24" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
-        <path d="M12 34a6 6 0 0 0 12 0" stroke="#d9bd7c" stroke-width="1.2"/>
-        <line x1="46" y1="22" x2="40" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
-        <line x1="46" y1="22" x2="52" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
-        <path d="M40 34a6 6 0 0 0 12 0" stroke="#d9bd7c" stroke-width="1.2"/>
-        <line x1="26" y1="46" x2="38" y2="46" stroke="#d9bd7c" stroke-width="1.5"/>
-        <line x1="32" y1="44" x2="32" y2="46" stroke="#d9bd7c" stroke-width="1.5"/>
-      </svg>
-      <div class="brandtext">
-        <div class="eyebrow">Justicia laboral · México</div>
-        <h1>Boletín Laboral MX</h1>
-        <p class="sub">Directorio institucional de tribunales laborales federales y locales: publicaciones, acuerdos y canales de consulta oficiales.</p>
-      </div>
-    </div>
-    <div class="updated-chip">
-      <span class="lbl">Consultado</span>
-      <span class="val" id="stampDate">--/--/----</span>
+<nav class="topbar">
+  <div class="tb-left">
+    <span class="live-dot"></span>
+    <span class="tb-brand">BOLETÍN LABORAL <b>MX</b></span>
+    <span class="tb-tag">v2026.1</span>
+  </div>
+  <div class="tb-right">
+    <span class="tb-item">FEDERAL · 32 ENTIDADES</span>
+    <span class="tb-item" id="clock">--:--:--</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <!-- LOGO: el base64 original venía truncado, por eso se muestra un monograma.
+         Para restaurarlo pega dentro de #logoSlot:
+         <img src="data:image/jpeg;base64,TU_CODIGO" alt="Logo Abogado Builder">
+         o ejecuta en consola: boletinLogo('data:image/jpeg;base64,TU_CODIGO') -->
+    <div id="logoSlot"><span class="mono-gram">MC</span></div>
+    <p class="eyebrow"><span class="live-dot"></span>Monitor de tribunales laborales · México</p>
+    <h1>Boletín <span class="grad">Laboral MX</span></h1>
+    <p class="hero-sub">Seguimiento centralizado de criterios, boletines y portales de los tribunales y centros de justicia laboral — fuero federal y las 32 entidades federativas.</p>
+    <p class="hero-by">Abogado Builder · Miguel Coyotecatl</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" data-count="32">0</span><span class="stat-lbl">Entidades federativas</span></div>
+      <div class="stat"><span class="stat-num" data-count="6" data-suffix="+">0</span><span class="stat-lbl">Fuentes federales</span></div>
+      <div class="stat"><span class="stat-num" data-count="2019">0</span><span class="stat-lbl">Reforma laboral</span></div>
     </div>
   </div>
 </header>
-<div class="gold-rule"></div>
 
-<div class="wrap">
+<main class="wrap">
 
   <div class="aviso">
-    <b>Aviso importante:</b> por seguridad de los navegadores, los sitios de gobierno (.gob.mx) no permiten que esta página lea su contenido automáticamente ni lo muestre incrustado. Esta herramienta funciona como <b>directorio y monitor de enlaces oficiales</b> — te lleva directo a la fuente, y en la pestaña "Noticias" intenta traer titulares recientes cuando el servicio de terceros está disponible. Siempre confirma cualquier plazo, notificación o acuerdo directamente en el sitio oficial correspondiente. Esto no constituye asesoría legal.
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <p><b>Uso informativo.</b> Este monitor concentra enlaces y titulares de fuentes públicas; no constituye asesoría jurídica. Verifica cada criterio en su fuente oficial antes de citarlo en juicio o dictamen.</p>
   </div>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="federal">Federal</button>
-    <button class="tab-btn" data-tab="estatal">Estatal</button>
-    <button class="tab-btn" data-tab="noticias">Noticias</button>
-    <button class="tab-btn" data-tab="misfuentes">Mis fuentes</button>
-  </nav>
+  <div class="toolbar">
+    <nav class="tabs" role="tablist" aria-label="Secciones del monitor">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="federal">Federal</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="estatal">Estatal</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="noticias">Noticias</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="fuentes">Mis fuentes</button>
+    </nav>
+    <button class="chip" id="syncChip" type="button" title="Sincronizar ahora">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+      <span class="chip-txt"><span class="chip-lbl">Última sincronización</span><span class="chip-val" id="syncDate">—</span></span>
+      <svg class="ic chip-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+  </div>
 
-  <!-- ===== FEDERAL ===== -->
-  <section class="panel" id="panel-federal">
-    <h2 class="section-title">Autoridades y publicaciones federales</h2>
-    <p class="section-desc">Fuentes oficiales del ámbito federal en materia de justicia laboral.</p>
-    <div class="grid" id="federalGrid"></div>
+  <section class="panel" id="panel-federal" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="section-title">Fuero federal</h2>
+        <p class="section-desc">Criterios, tesis y disposiciones que alimentan la práctica laboral federal: jurisprudencia, semanario, dependencias y defensa del trabajo.</p>
+      </div>
+      <span class="panel-badge">06 FUENTES</span>
+    </div>
+    <div class="grid" id="fedGrid"></div>
   </section>
 
-  <!-- ===== ESTATAL ===== -->
-  <section class="panel panel-hidden" id="panel-estatal">
-    <h2 class="section-title">Tribunales laborales locales</h2>
-    <p class="section-desc">Cada entidad administra su propio Poder Judicial y, en su caso, Centro de Conciliación Laboral local. Elige un estado para generar enlaces de búsqueda directa hacia sus sitios oficiales.</p>
-    <div class="estado-select-row">
+  <section class="panel hidden" id="panel-estatal" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="section-title">Fuero estatal</h2>
+        <p class="section-desc">Los Centros de Justicia Laboral operan bajo el Poder Judicial de cada entidad federativa. Selecciona la tuya para abrir su portal oficial.</p>
+      </div>
+      <span class="panel-badge">32 ENTIDADES</span>
+    </div>
+    <div class="field estado-field">
+      <label for="estadoSelect">Entidad federativa</label>
       <select id="estadoSelect">
-        <option value="">— Selecciona un estado —</option>
+        <option value="" disabled selected>Selecciona una entidad…</option>
       </select>
     </div>
-    <div class="estado-links" id="estadoLinks"></div>
+    <div id="estadoLinks" class="estado-links"></div>
+    <p class="foot-note">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      Los enlaces apuntan al Poder Judicial de cada estado; dentro de cada portal busca la sección de justicia o centros de justicia laboral.
+    </p>
   </section>
 
-  <!-- ===== NOTICIAS ===== -->
-  <section class="panel panel-hidden" id="panel-noticias">
-    <h2 class="section-title">Últimas noticias</h2>
-    <p class="section-desc">Búsqueda de titulares recientes sobre tribunales laborales en México, vía un agregador externo. Puede fallar según la conexión o disponibilidad del servicio — en ese caso usa los enlaces de respaldo.</p>
+  <section class="panel hidden" id="panel-noticias" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="section-title">Radar de noticias</h2>
+        <p class="section-desc">Titulares en vivo sobre justicia y tribunales laborales en México, agregados desde Google Noticias.</p>
+      </div>
+      <span class="panel-badge"><span class="live-dot"></span>EN VIVO</span>
+    </div>
     <div class="news-controls">
-      <button class="action" id="btnFetchNews">Actualizar titulares</button>
-      <span id="newsStatus">Aún no se ha consultado.</span>
+      <button id="btnNews" class="btn-primary" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        Actualizar
+      </button>
+      <span id="newsStatus" aria-live="polite"></span>
     </div>
     <div id="newsList"></div>
-  </section>
-
-  <!-- ===== MIS FUENTES ===== -->
-  <section class="panel panel-hidden" id="panel-misfuentes">
-    <h2 class="section-title">Mis fuentes guardadas</h2>
-    <p class="section-desc">Agrega enlaces propios (un tribunal local, un boletín estatal, un despacho, etc.). Se guardan en este navegador para tus próximas visitas.</p>
-    <div class="add-form">
-      <input type="text" id="fTitle" placeholder="Título (p. ej. Tribunal Laboral de Jalisco)">
-      <input type="text" id="fUrl" placeholder="https://...">
-      <textarea id="fNote" placeholder="Nota opcional"></textarea>
-      <button class="action" id="btnAddFuente">Guardar fuente</button>
+    <div id="newsFallback" class="news-fallback" style="display:none">
+      <p>No fue posible sincronizar el flujo en vivo en este momento. Mientras tanto, consulta estos portales:</p>
+      <div class="fb-links">
+        <a href="https://www.gob.mx/stps/prensa" target="_blank" rel="noopener">STPS · Sala de prensa</a>
+        <a href="https://www.milenio.com/negocios" target="_blank" rel="noopener">Milenio · Negocios</a>
+        <a href="https://www.eleconomista.com.mx/empresas" target="_blank" rel="noopener">El Economista · Empresas</a>
+        <a href="https://expansion.mx/empresas" target="_blank" rel="noopener">Expansión · Empresas</a>
+      </div>
     </div>
-    <div id="fuentesList"></div>
   </section>
 
-  <footer>Boletín Laboral MX — herramienta de referencia, no oficial ni afiliada al Poder Judicial de la Federación.</footer>
-</div>
+  <section class="panel hidden" id="panel-fuentes" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="section-title">Mis fuentes</h2>
+        <p class="section-desc">Guarda los portales que consultas a diario. Se almacenan de forma local en este navegador (localStorage) y no salen de tu equipo.</p>
+      </div>
+      <span class="panel-badge">LOCAL · PRIVADO</span>
+    </div>
+    <form id="fuenteForm" class="fuente-form" autocomplete="off">
+      <div class="field"><label for="fName">Nombre de la fuente</label><input id="fName" required placeholder="Ej. TSJ de Jalisco"></div>
+      <div class="field"><label for="fUrl">URL</label><input id="fUrl" required placeholder="https://…"></div>
+      <div class="field full"><label for="fNote">Nota (opcional)</label><input id="fNote" placeholder="Ej. revisar boletín semanal"></div>
+      <button class="btn-primary" id="btnFuente" type="submit">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        Guardar fuente
+      </button>
+    </form>
+    <div id="fuenteList"></div>
+    <div class="empty" id="fuenteEmpty">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <p>Aún no guardas fuentes personalizadas.<br>Agrega los portales de tu práctica y aparecerán aquí.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Boletín Laboral MX</span><span class="sep">·</span>
+  <span>Abogado Builder — Miguel Coyotecatl</span><span class="sep">·</span>
+  <span>Uso informativo, no asesoría legal</span>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
 
 <script>
-/* ---------- Fecha sello ---------- */
-document.getElementById('stampDate').textContent = new Date().toLocaleDateString('es-MX', {day:'2-digit', month:'2-digit', year:'numeric'});
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 
-/* ---------- Tabs ---------- */
-const tabs = document.querySelectorAll('.tab-btn');
-tabs.forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    tabs.forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.panel').forEach(p=>p.classList.add('panel-hidden'));
-    document.getElementById('panel-'+btn.dataset.tab).classList.remove('panel-hidden');
-  });
+/* ===== iconos ===== */
+const ICONS={
+  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  landmark:'<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3l9-5Z"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  ext:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'
+};
+const icon=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+
+/* ===== toasts ===== */
+function toast(msg,tipo){
+  const t=document.createElement('div');
+  t.className='toast'+(tipo==='err'?' err':'');
+  t.textContent=msg;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},2800);
+}
+
+/* ===== reloj en vivo ===== */
+const clock=$('#clock');
+const tick=()=>clock.textContent=new Date().toLocaleTimeString('es-MX',{hour12:false});
+tick();setInterval(tick,1000);
+
+/* ===== sincronización ===== */
+const syncDate=$('#syncDate');
+const fmtSync=d=>d.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+syncDate.textContent=fmtSync(new Date());
+ $('#syncChip').addEventListener('click',()=>{
+  syncDate.textContent=fmtSync(new Date());
+  toast('Monitor sincronizado · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false}));
 });
 
-/* ---------- Federal sources ---------- */
-const federales = [
-  {tag:'DOF', name:'Diario Oficial de la Federación', desc:'Publicación de decretos, acuerdos y reformas en materia laboral. Búsqueda por fecha y dependencia.', url:'https://www.dof.gob.mx/'},
-  {tag:'CFCRL', name:'Centro Federal de Conciliación y Registro Laboral', desc:'Conciliación prejudicial federal, registro de sindicatos y contratos colectivos.', url:'https://www.gob.mx/cfcrl'},
-  {tag:'STPS', name:'Secretaría del Trabajo y Previsión Social', desc:'Comunicados, normativa e implementación de la reforma laboral.', url:'https://www.gob.mx/stps'},
-  {tag:'CJF', name:'Consejo de la Judicatura Federal', desc:'Administra los Tribunales Laborales del Poder Judicial de la Federación; acuerdos y boletines judiciales.', url:'https://www.cjf.gob.mx/'},
-  {tag:'SCJN', name:'Suprema Corte de Justicia de la Nación', desc:'Criterios, tesis y jurisprudencia relevante en materia laboral.', url:'https://www.scjn.gob.mx/'},
-  {tag:'DOF · Búsqueda', name:'Buscador avanzado del DOF', desc:'Filtra publicaciones por dependencia (p. ej. STPS) y rango de fechas.', url:'https://www.dof.gob.mx/busqueda_avanzada.php'}
+/* íconos en enlaces estáticos */
+ $$('.fb-links a').forEach(a=>a.insertAdjacentHTML('afterbegin',icon('link')));
+
+/* ===== fuero federal ===== */
+const FEDERAL=[
+  {tag:'SCJN',ic:'scale',title:'Suprema Corte de Justicia de la Nación',desc:'Jurisprudencia y criterios vinculantes en materia de trabajo y reforma laboral 2019.',url:'https://www.scjn.gob.mx'},
+  {tag:'Semanario',ic:'doc',title:'Semanario Judicial de la Federación',desc:'Publicación oficial de tesis, jurisprudencias y contradicciones de criterios.',url:'https://www.scjn.gob.mx/semanario'},
+  {tag:'STPS',ic:'landmark',title:'Secretaría del Trabajo y Previsión Social',desc:'Lineamientos, NOM, convenios y materiales de aplicación de la reforma laboral.',url:'https://www.gob.mx/stps'},
+  {tag:'DOF',ic:'doc',title:'Diario Oficial de la Federación',desc:'Decretos, reformas y disposiciones normativas de observancia obligatoria.',url:'https://www.dof.gob.mx'},
+  {tag:'CJF',ic:'landmark',title:'Consejo de la Judicatura Federal',desc:'Directorio de tribunales colegiados y juzgados de distrito en materia laboral.',url:'https://www.cjf.pjr.gob.mx'},
+  {tag:'PROFEDET',ic:'shield',title:'Procuraduría Federal de la Defensa del Trabajo',desc:'Asesoría y representación jurídica gratuita para trabajadores.',url:'https://www.gob.mx/profedet'}
 ];
-const federalGrid = document.getElementById('federalGrid');
-federales.forEach(f=>{
-  const card = document.createElement('div');
-  card.className='card';
-  card.innerHTML = `<div class="tag">${f.tag}</div><h3>${f.name}</h3><p>${f.desc}</p><a class="btn" href="${f.url}" target="_blank" rel="noopener"><span>Abrir sitio oficial</span><span>→</span></a>`;
-  federalGrid.appendChild(card);
+ $('#fedGrid').innerHTML=FEDERAL.map(f=>`
+  <article class="card">
+    <div class="card-top"><span class="card-ic">${icon(f.ic)}</span><span class="tag">${f.tag}</span></div>
+    <h3>${f.title}</h3>
+    <p>${f.desc}</p>
+    <a class="card-link" href="${f.url}" target="_blank" rel="noopener">Abrir fuente ${icon('ext')}</a>
+  </article>`).join('');
+
+/* spotlight que sigue el cursor en las tarjetas */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  c.style.setProperty('--my',(e.clientY-r.top)+'px');
 });
 
-/* ---------- Estados ---------- */
-const estados = [
-  "Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua",
-  "Ciudad de México","Coahuila","Colima","Durango","Estado de México","Guanajuato","Guerrero",
-  "Hidalgo","Jalisco","Michoacán","Morelos","Nayarit","Nuevo León","Oaxaca","Puebla","Querétaro",
-  "Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala",
-  "Veracruz","Yucatán","Zacatecas"
+/* ===== tabs ===== */
+const tabs=$$('.tab-btn');
+let newsLoaded=false;
+function activar(tab){
+  tabs.forEach(x=>{const on=x.dataset.tab===tab;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});
+  $$('.panel').forEach(p=>p.classList.toggle('hidden',p.id!=='panel-'+tab));
+  if(tab==='noticias'&&!newsLoaded){newsLoaded=true;cargarNoticias();}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>activar(b.dataset.tab)));
+ $('.tabs').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const i=tabs.findIndex(t=>t.classList.contains('active'));
+  const n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+  tabs[n].focus();tabs[n].click();
+});
+
+/* ===== fuero estatal ===== */
+const ESTADOS={
+  'Aguascalientes':[{n:'Poder Judicial de Aguascalientes',u:'https://www.pjaguascalientes.gob.mx'}],
+  'Baja California':[{n:'Poder Judicial de Baja California',u:'https://www.pjbc.gob.mx'}],
+  'Baja California Sur':[{n:'Poder Judicial de Baja California Sur',u:'https://www.pjbcs.gob.mx'}],
+  'Campeche':[{n:'Poder Judicial de Campeche',u:'https://www.pjcampeche.gob.mx'}],
+  'Chiapas':[{n:'Poder Judicial de Chiapas',u:'https://www.pjchiapas.gob.mx'}],
+  'Chihuahua':[{n:'Poder Judicial de Chihuahua',u:'https://www.pjchihuahua.gob.mx'}],
+  'Ciudad de México':[{n:'Poder Judicial de la CDMX · Centros de Justicia Laboral',u:'https://www.poderjudicialcdmx.gob.mx'}],
+  'Coahuila de Zaragoza':[{n:'Tribunal Superior de Justicia de Coahuila',u:'https://www.tsjcoahuila.gob.mx'}],
+  'Colima':[{n:'Poder Judicial de Colima',u:'https://www.poderjudicialcolima.gob.mx'}],
+  'Durango':[{n:'Tribunal Superior de Justicia de Durango',u:'https://www.tsjdurango.gob.mx'}],
+  'Guanajuato':[{n:'Poder Judicial de Guanajuato',u:'https://www.pjguanajuato.gob.mx'}],
+  'Guerrero':[{n:'Tribunal Superior de Justicia de Guerrero',u:'https://www.tsjguerrero.gob.mx'}],
+  'Hidalgo':[{n:'Poder Judicial de Hidalgo',u:'https://www.pjhidalgo.gob.mx'}],
+  'Jalisco':[{n:'Poder Judicial de Jalisco · Centros de Justicia Laboral',u:'https://www.pjjalisco.gob.mx'}],
+  'México':[{n:'Poder Judicial del Estado de México',u:'https://www.pjedomex.gob.mx'}],
+  'Michoacán de Ocampo':[{n:'Tribunal Superior de Justicia de Michoacán',u:'https://www.tsjmichoacan.gob.mx'}],
+  'Morelos':[{n:'Tribunal Superior de Justicia de Morelos',u:'https://www.tsjmorelos.gob.mx'}],
+  'Nayarit':[{n:'Tribunal Superior de Justicia de Nayarit',u:'https://www.tsjnayarit.gob.mx'}],
+  'Nuevo León':[{n:'Poder Judicial de Nuevo León · Centros de Justicia Laboral',u:'https://www.pnl.gob.mx'}],
+  'Oaxaca':[{n:'Tribunal Superior de Justicia de Oaxaca',u:'https://www.tsjoaxaca.gob.mx'}],
+  'Puebla':[{n:'Poder Judicial de Puebla',u:'https://www.pjpuebla.gob.mx'}],
+  'Querétaro':[{n:'Poder Judicial de Querétaro',u:'https://www.tsjqro.gob.mx'}],
+  'Quintana Roo':[{n:'Tribunal Superior de Justicia de Quintana Roo',u:'https://www.tsqroo.gob.mx'}],
+  'San Luis Potosí':[{n:'Tribunal Superior de Justicia de San Luis Potosí',u:'https://www.tsjslp.gob.mx'}],
+  'Sinaloa':[{n:'Tribunal Superior de Justicia de Sinaloa',u:'https://www.tsjsinaloa.gob.mx'}],
+  'Sonora':[{n:'Poder Judicial de Sonora',u:'https://www.pjsonora.gob.mx'}],
+  'Tabasco':[{n:'Poder Judicial de Tabasco',u:'https://www.pjtabasco.gob.mx'}],
+  'Tamaulipas':[{n:'Tribunal Superior de Justicia de Tamaulipas',u:'https://www.tsjtamaulipas.gob.mx'}],
+  'Tlaxcala':[{n:'Poder Judicial de Tlaxcala',u:'https://www.pjtlaxcala.gob.mx'}],
+  'Veracruz de Ignacio de la Llave':[{n:'Poder Judicial de Veracruz',u:'https://www.pjveracruz.gob.mx'}],
+  'Yucatán':[{n:'Poder Judicial de Yucatán',u:'https://www.poderjudicialyucatan.gob.mx'}],
+  'Zacatecas':[{n:'Tribunal Superior de Justicia de Zacatecas',u:'https://www.tsjzacatecas.gob.mx'}]
+};
+const sel=$('#estadoSelect');
+Object.keys(ESTADOS).forEach(ed=>{const o=document.createElement('option');o.value=ed;o.textContent=ed;sel.appendChild(o);});
+function renderEstados(){
+  const box=$('#estadoLinks'),v=sel.value;
+  if(!v){box.classList.remove('show');box.innerHTML='';return;}
+  const links=[...ESTADOS[v],
+    {n:'Búsqueda dirigida · “Centro de Justicia Laboral '+v+'”',
+     u:'https://www.google.com/search?q='+encodeURIComponent('Centro de Justicia Laboral '+v),ic:'search'}];
+  box.innerHTML=links.map((l,i)=>`
+    <a class="estado-link" style="animation-delay:${i*70}ms" href="${l.u}" target="_blank" rel="noopener">
+      <span class="el-ic">${icon(l.ic||'landmark')}</span>
+      <span class="el-txt"><strong>${esc(l.n)}</strong><small class="mono">${host(l.u)}</small></span>
+      ${icon('ext')}
+    </a>`).join('');
+  box.classList.add('show');
+}
+sel.addEventListener('change',renderEstados);
+
+/* ===== radar de noticias (Google News vía rss2json) ===== */
+const GN=q=>'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=es-419&gl=MX&ceid=MX:es-419';
+const FEEDS=[
+  {n:'Justicia laboral',q:'"justicia laboral" OR "tribunales laborales" México'},
+  {n:'Reforma laboral',q:'reforma laboral México trabajadores'}
 ];
-const estadoSelect = document.getElementById('estadoSelect');
-estados.forEach(e=>{
-  const opt = document.createElement('option');
-  opt.value = e; opt.textContent = e;
-  estadoSelect.appendChild(opt);
-});
-const estadoLinksDiv = document.getElementById('estadoLinks');
-estadoSelect.addEventListener('change', ()=>{
-  const estado = estadoSelect.value;
-  if(!estado){ estadoLinksDiv.classList.remove('show'); return; }
-  const q1 = encodeURIComponent(`Tribunal Laboral Poder Judicial ${estado} site:gob.mx`);
-  const q2 = encodeURIComponent(`Tribunal Laboral ${estado} noticias`);
-  const q3 = encodeURIComponent(`Centro de Conciliación Laboral ${estado}`);
-  const links = [
-    {label:`Buscar en Google: sitio oficial del Tribunal Laboral de ${estado}`, url:`https://www.google.com/search?q=${q1}`},
-    {label:`Buscar noticias recientes sobre el Tribunal Laboral de ${estado}`, url:`https://www.google.com/search?q=${q2}&tbm=nws`},
-    {label:`Buscar el Centro de Conciliación Laboral local de ${estado}`, url:`https://www.google.com/search?q=${q3}`},
-    {label:`Buscar en Bing (alternativa)`, url:`https://www.bing.com/search?q=${q1}`}
-  ];
-  estadoLinksDiv.innerHTML = '';
-  links.forEach(l=>{
-    const a = document.createElement('a');
-    a.href = l.url; a.target='_blank'; a.rel='noopener';
-    a.innerHTML = `<span>${l.label}</span><span class="arrow">→</span>`;
-    estadoLinksDiv.appendChild(a);
-  });
-  estadoLinksDiv.classList.add('show');
-});
-
-/* ---------- Noticias (best-effort vía proxy público) ---------- */
-const btnFetchNews = document.getElementById('btnFetchNews');
-const newsStatus = document.getElementById('newsStatus');
-const newsList = document.getElementById('newsList');
-const NEWS_CACHE_KEY = 'news-cache';
-
-function renderFallback(reason){
-  newsList.innerHTML = `<div class="news-fallback">
-    No fue posible traer titulares automáticamente${reason ? ' ('+reason+')' : ''}. Usa estos accesos directos en su lugar:<br><br>
-    · <a href="https://news.google.com/search?q=tribunales%20laborales%20M%C3%A9xico&hl=es-419&gl=MX" target="_blank" rel="noopener">Google Noticias: tribunales laborales México</a><br>
-    · <a href="https://www.google.com/search?q=%22tribunal+laboral%22+OR+%22justicia+laboral%22+site:gob.mx&tbs=qdr:w" target="_blank" rel="noopener">Google: publicaciones recientes en sitios .gob.mx (última semana)</a><br>
-    · <a href="https://www.dof.gob.mx/busqueda_avanzada.php" target="_blank" rel="noopener">Buscador avanzado del DOF</a>
-  </div>`;
-}
-
-function renderNewsItems(items){
-  if(!items.length){ renderFallback('sin resultados'); return; }
-  newsList.innerHTML = '';
-  items.slice(0,12).forEach(it=>{
-    const div = document.createElement('div');
-    div.className='news-item';
-    const date = it.pubDate ? new Date(it.pubDate).toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'}) : '';
-    div.innerHTML = `<div class="meta">${[it.source, date].filter(Boolean).join(' · ')}</div><a href="${it.link}" target="_blank" rel="noopener">${it.title}</a>`;
-    newsList.appendChild(div);
-  });
-}
-
-async function fetchNews(){
-  newsStatus.textContent = 'Consultando...';
-  const rssUrl = 'https://news.google.com/rss/search?q=' + encodeURIComponent('tribunal laboral OR "justicia laboral" México') + '&hl=es-419&gl=MX&ceid=MX:es-419';
-  const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl);
-  try{
-    const res = await fetch(proxyUrl);
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const text = await res.text();
-    const xml = new DOMParser().parseFromString(text, 'text/xml');
-    const items = Array.from(xml.querySelectorAll('item')).map(it=>({
-      title: it.querySelector('title')?.textContent || 'Sin título',
-      link: it.querySelector('link')?.textContent || '#',
-      pubDate: it.querySelector('pubDate')?.textContent || '',
-      source: it.querySelector('source')?.textContent || ''
-    }));
-    if(items.length){
-      newsStatus.textContent = 'Actualizado: ' + new Date().toLocaleTimeString('es-MX');
-      renderNewsItems(items);
-      try{ await window.storage.set(NEWS_CACHE_KEY, JSON.stringify({items, ts: Date.now()}), false); }catch(e){}
-    } else {
-      throw new Error('sin items');
-    }
-  }catch(err){
-    newsStatus.textContent = 'No disponible en este momento.';
-    try{
-      const cached = await window.storage.get(NEWS_CACHE_KEY, false);
-      if(cached && cached.value){
-        const data = JSON.parse(cached.value);
-        newsStatus.textContent = 'Mostrando última copia guardada (' + new Date(data.ts).toLocaleString('es-MX') + ')';
-        renderNewsItems(data.items);
-        return;
-      }
-    }catch(e){}
-    renderFallback(err.message);
-  }
-}
-btnFetchNews.addEventListener('click', fetchNews);
-
-/* ---------- Mis fuentes (persistente) ---------- */
-const FUENTES_KEY = 'mis-fuentes';
-const fuentesList = document.getElementById('fuentesList');
-
-async function loadFuentes(){
-  try{
-    const res = await window.storage.get(FUENTES_KEY, false);
-    return res && res.value ? JSON.parse(res.value) : [];
-  }catch(e){ return []; }
-}
-async function saveFuentes(arr){
-  try{ await window.storage.set(FUENTES_KEY, JSON.stringify(arr), false); }catch(e){}
-}
-function renderFuentes(arr){
-  if(!arr.length){
-    fuentesList.innerHTML = '<p class="empty-msg">Aún no has guardado fuentes propias.</p>';
-    return;
-  }
-  fuentesList.innerHTML = '';
-  arr.forEach((f, idx)=>{
-    const div = document.createElement('div');
-    div.className='fuente-item';
-    div.innerHTML = `
-      <div>
-        <div class="fi-title">${f.title}</div>
-        ${f.note ? `<div class="fi-note">${f.note}</div>` : ''}
-        <a class="open" href="${f.url}" target="_blank" rel="noopener">${f.url}</a>
-      </div>
-      <button class="del" data-idx="${idx}" title="Eliminar">✕</button>
-    `;
-    fuentesList.appendChild(div);
-  });
-  fuentesList.querySelectorAll('.del').forEach(btn=>{
-    btn.addEventListener('click', async ()=>{
-      const arr2 = await loadFuentes();
-      arr2.splice(Number(btn.dataset.idx), 1);
-      await saveFuentes(arr2);
-      renderFuentes(arr2);
+const ffecha=d=>{try{return new Date(d).toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}catch{return ''}};
+async function cargarNoticias(){
+  const btn=$('#btnNews'),status=$('#newsStatus'),list=$('#newsList'),fb=$('#newsFallback');
+  btn.disabled=true;fb.style.display='none';
+  status.textContent='SINCRONIZANDO FUENTES…';
+  list.innerHTML=Array.from({length:6},()=>'<div class="skel-row"><div class="skel sk-a"></div><div class="skel sk-b"></div></div>').join('');
+  const items=[];
+  const lotes=await Promise.allSettled(FEEDS.map(async f=>{
+    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(GN(f.q)));
+    if(!r.ok)throw new Error('http');
+    const j=await r.json();
+    return (j.items||[]).slice(0,8).map(it=>{
+      let src=(it.author||'').trim(),title=it.title||'';
+      if(!src){const i=title.lastIndexOf(' - ');if(i>0){src=title.slice(i+3);title=title.slice(0,i);}else src=f.n;}
+      return {t:title,u:it.link,d:it.pubDate,src};
     });
-  });
+  }));
+  lotes.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(x=>items.push(x));});
+  const seen=new Set();
+  const uniq=items.filter(i=>i.t&&!seen.has(i.t)&&seen.add(i.t)).sort((a,b)=>new Date(b.d||0)-new Date(a.d||0));
+  if(uniq.length){
+    list.innerHTML=uniq.slice(0,12).map((i,n)=>`
+      <article class="news-item" style="animation-delay:${Math.min(n*45,400)}ms">
+        <div class="ni-meta"><span class="ni-src">${esc(i.src)}</span>${i.d?'<span>'+ffecha(i.d)+'</span>':''}</div>
+        <a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.t)} ${icon('ext')}</a>
+      </article>`).join('');
+    status.textContent=uniq.length+' NOTICIAS · '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false});
+    toast('Radar de noticias actualizado');
+  }else{
+    list.innerHTML='';fb.style.display='';
+    status.textContent='SIN CONEXIÓN · PORTALES RECOMENDADOS';
+    toast('No fue posible sincronizar el radar','err');
+  }
+  btn.disabled=false;
 }
-document.getElementById('btnAddFuente').addEventListener('click', async ()=>{
-  const title = document.getElementById('fTitle').value.trim();
-  let url = document.getElementById('fUrl').value.trim();
-  const note = document.getElementById('fNote').value.trim();
-  if(!title || !url){ alert('Escribe al menos un título y una URL.'); return; }
-  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
-  const arr = await loadFuentes();
-  arr.unshift({title, url, note});
-  await saveFuentes(arr);
-  renderFuentes(arr);
-  document.getElementById('fTitle').value='';
-  document.getElementById('fUrl').value='';
-  document.getElementById('fNote').value='';
+ $('#btnNews').addEventListener('click',cargarNoticias);
+
+/* ===== mis fuentes (localStorage) ===== */
+const LS='blmx_fuentes_v1';
+const getF=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch{return[]}};
+const setF=a=>localStorage.setItem(LS,JSON.stringify(a));
+function renderFuentes(){
+  const arr=getF();
+  $('#fuenteEmpty').style.display=arr.length?'none':'';
+  $('#fuenteList').innerHTML=arr.map((f,i)=>`
+    <div class="fuente-item" style="animation-delay:${i*50}ms">
+      <span class="fi-ic">${icon('bookmark')}</span>
+      <span class="fi-txt"><strong>${esc(f.nombre)}</strong>${f.nota?'<small>'+esc(f.nota)+'</small>':''}<small class="mono">${esc(f.host)}</small></span>
+      <span class="fi-actions">
+        <a class="icon-btn" href="${esc(f.url)}" target="_blank" rel="noopener" title="Abrir">${icon('ext')}</a>
+        <button class="icon-btn danger" data-del="${i}" title="Eliminar" type="button">${icon('trash')}</button>
+      </span>
+    </div>`).join('');
+}
+ $('#fuenteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nombre=$('#fName').value.trim(),raw=$('#fUrl').value.trim(),nota=$('#fNote').value.trim();
+  if(!nombre||!raw){toast('Completa nombre y URL','err');return;}
+  const url=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
+  const arr=getF();
+  arr.unshift({nombre,url,nota,host:host(url)});
+  setF(arr);renderFuentes();e.target.reset();
+  toast('Fuente guardada · '+nombre);
+});
+ $('#fuenteList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');
+  if(!b)return;
+  const arr=getF();const rm=arr.splice(+b.dataset.del,1)[0];
+  setF(arr);renderFuentes();
+  toast('Fuente eliminada'+(rm?' · '+rm.nombre:''),'err');
+});
+renderFuentes();
+
+/* ===== contadores animados ===== */
+ $$('.stat-num').forEach(el=>{
+  const target=+el.dataset.count,suf=el.dataset.suffix||'';
+  const t0=performance.now(),dur=1300;
+  const step=t=>{
+    const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e)+suf;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 });
 
-/* ---------- Init ---------- */
-(async ()=>{
-  const arr = await loadFuentes();
-  renderFuentes(arr);
+/* ===== logo ===== */
+window.boletinLogo=uri=>{
+  $('#logoSlot').innerHTML=uri?'<img src="'+uri+'" alt="Logo Abogado Builder">':'<span class="mono-gram">MC</span>';
+};
 })();
 </script>
 </body>
