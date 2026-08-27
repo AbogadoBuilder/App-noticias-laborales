@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletín Laboral MX — Monitor de Tribunales Laborales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #e7dcc0;
+    --paper-dark: #dccfab;
+    --folder: #cdbb8e;
+    --ink: #221f19;
+    --ink-soft: #4a4536;
+    --green: #103d2e;
+    --green-light: #1c5a44;
+    --oxblood: #7a2e2a;
+    --brass: #a2802f;
+    --line: rgba(34,31,25,0.18);
+    --shadow: 0 8px 24px rgba(34,31,25,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.15), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, transparent 3px);
+    mix-blend-mode:multiply;
+    z-index:0;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:28px 20px 80px; position:relative; z-index:1;}
+
+  /* ===== Header ===== */
+  header{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:24px; padding-bottom:22px; border-bottom:3px double var(--ink);
+    margin-bottom:6px;
+  }
+  .masthead-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--green); font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700; font-size:clamp(28px, 5vw, 42px);
+    margin:4px 0 6px; line-height:1.05; color:var(--ink);
+  }
+  header p.sub{
+    margin:0; max-width:520px; color:var(--ink-soft); font-size:14.5px; line-height:1.5;
+  }
+  .stamp{
+    flex-shrink:0;
+    width:112px; height:112px;
+    border:2.5px solid var(--oxblood);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-9deg);
+    color:var(--oxblood);
+    font-family:'IBM Plex Mono', monospace;
+    text-align:center;
+    position:relative;
+    opacity:0.88;
+  }
+  .stamp::before{
+    content:"";
+    position:absolute; inset:6px;
+    border:1px solid var(--oxblood);
+    border-radius:50%;
+  }
+  .stamp .s1{font-size:9px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;}
+  .stamp .s2{font-size:13px; font-weight:600; margin:3px 0;}
+  .stamp .s3{font-size:8.5px; letter-spacing:0.08em;}
+
+  /* ===== Aviso ===== */
+  .aviso{
+    margin:20px 0 28px; padding:14px 16px;
+    background:rgba(122,46,42,0.07);
+    border-left:3px solid var(--oxblood);
+    font-size:13.5px; color:var(--ink-soft); line-height:1.55;
+  }
+  .aviso b{color:var(--oxblood);}
+
+  /* ===== Tabs (folder look) ===== */
+  .tabs{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase;
+    background:var(--folder); color:var(--ink-soft);
+    border:1px solid var(--line); border-bottom:none;
+    padding:10px 18px 9px;
+    cursor:pointer;
+    border-radius:6px 6px 0 0;
+    position:relative; top:1px;
+    transition:background .15s, color .15s;
+  }
+  .tab-btn:hover{background:#d8c89c;}
+  .tab-btn.active{
+    background:var(--paper);
+    color:var(--ink);
+    font-weight:600;
+    box-shadow:0 -3px 0 var(--green) inset;
+  }
+  .panel{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:0 6px 6px 6px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+  }
+  .panel-hidden{display:none;}
+
+  h2.section-title{
+    font-family:'Fraunces', serif; font-size:20px; font-weight:600;
+    margin:0 0 4px; color:var(--green);
+  }
+  p.section-desc{margin:0 0 18px; color:var(--ink-soft); font-size:13.5px;}
+
+  /* ===== Cards ===== */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:14px;}
+  .card{
+    background:var(--paper-dark);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px;
+    display:flex; flex-direction:column; gap:8px;
+    position:relative;
+  }
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--brass); font-weight:600;
+  }
+  .card h3{font-family:'Fraunces', serif; font-size:16.5px; margin:0; color:var(--ink); font-weight:600;}
+  .card p{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.45; flex-grow:1;}
+  .card a.btn{
+    align-self:flex-start;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:600;
+    color:#fff; background:var(--green); text-decoration:none;
+    padding:7px 12px; border-radius:5px; letter-spacing:0.03em;
+    transition:background .15s;
+  }
+  .card a.btn:hover{background:var(--green-light);}
+
+  /* ===== Estatal ===== */
+  .estado-select-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px;}
+  select, input[type=text], textarea{
+    font-family:'Source Sans 3', sans-serif; font-size:14px;
+    padding:9px 12px; border:1px solid var(--line); border-radius:6px;
+    background:#fff; color:var(--ink);
+  }
+  select{min-width:220px; cursor:pointer;}
+  .estado-links{display:none; flex-direction:column; gap:10px; margin-top:8px;}
+  .estado-links.show{display:flex;}
+  .estado-links a{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--paper-dark); border:1px solid var(--line); border-radius:7px;
+    padding:12px 14px; text-decoration:none; color:var(--ink); font-size:13.8px;
+  }
+  .estado-links a span.arrow{font-family:'IBM Plex Mono', monospace; color:var(--green); font-weight:700;}
+  .estado-links a:hover{background:#e0d3ac;}
+
+  /* ===== Noticias ===== */
+  .news-controls{display:flex; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap;}
+  button.action{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+    background:var(--green); color:#fff; border:none; border-radius:6px;
+    padding:9px 16px; cursor:pointer; letter-spacing:0.03em;
+  }
+  button.action:hover{background:var(--green-light);}
+  button.action.secondary{background:transparent; color:var(--oxblood); border:1px solid var(--oxblood);}
+  button.action.secondary:hover{background:rgba(122,46,42,0.08);}
+  #newsStatus{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);}
+  .news-item{
+    border-bottom:1px solid var(--line); padding:14px 0;
+  }
+  .news-item:last-child{border-bottom:none;}
+  .news-item .meta{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--brass);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;
+  }
+  .news-item a{color:var(--ink); font-weight:600; text-decoration:none; font-size:14.5px; line-height:1.4;}
+  .news-item a:hover{text-decoration:underline; color:var(--green);}
+  .news-fallback{
+    background:rgba(16,61,46,0.06); border-radius:8px; padding:16px; font-size:13.5px;
+    color:var(--ink-soft); line-height:1.6;
+  }
+  .news-fallback a{color:var(--green); font-weight:600;}
+
+  /* ===== Mis fuentes ===== */
+  .add-form{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;
+  }
+  .add-form input{width:100%;}
+  .add-form textarea{grid-column:1/-1; resize:vertical; min-height:44px;}
+  .add-form button{grid-column:1/-1; justify-self:start;}
+  .fuente-item{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+    background:var(--paper-dark); border:1px solid var(--line); border-radius:8px;
+    padding:13px 14px; margin-bottom:10px;
+  }
+  .fuente-item .fi-title{font-weight:600; font-size:14.5px;}
+  .fuente-item .fi-note{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .fuente-item a.open{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--green); text-decoration:none; font-weight:600;}
+  .fuente-item button.del{
+    background:none; border:none; color:var(--oxblood); cursor:pointer; font-size:16px; line-height:1;
+    padding:2px 4px;
+  }
+  .empty-msg{color:var(--ink-soft); font-size:13.5px; font-style:italic;}
+
+  footer{
+    text-align:center; margin-top:32px; font-size:11.5px; color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="masthead-eyebrow">Expediente digital · Uso informativo</div>
+      <h1>Boletín Laboral MX</h1>
+      <p class="sub">Directorio y monitor de fuentes oficiales sobre tribunales laborales federales y locales en México: publicaciones, acuerdos y sitios de consulta de expedientes.</p>
+    </div>
+    <div class="stamp">
+      <div>
+        <div class="s1">Consultado</div>
+        <div class="s2" id="stampDate">--/--/----</div>
+        <div class="s3">Boletín Laboral MX</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="aviso">
+    <b>Aviso importante:</b> por seguridad de los navegadores, los sitios de gobierno (.gob.mx) no permiten que esta página lea su contenido automáticamente ni lo muestre incrustado. Esta herramienta funciona como <b>directorio y monitor de enlaces oficiales</b> — te lleva directo a la fuente, y en la pestaña "Noticias" intenta traer titulares recientes cuando el servicio de terceros está disponible. Siempre confirma cualquier plazo, notificación o acuerdo directamente en el sitio oficial correspondiente. Esto no constituye asesoría legal.
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="federal">Federal</button>
+    <button class="tab-btn" data-tab="estatal">Estatal</button>
+    <button class="tab-btn" data-tab="noticias">Noticias</button>
+    <button class="tab-btn" data-tab="misfuentes">Mis fuentes</button>
+  </nav>
+
+  <!-- ===== FEDERAL ===== -->
+  <section class="panel" id="panel-federal">
+    <h2 class="section-title">Autoridades y publicaciones federales</h2>
+    <p class="section-desc">Fuentes oficiales del ámbito federal en materia de justicia laboral.</p>
+    <div class="grid" id="federalGrid"></div>
+  </section>
+
+  <!-- ===== ESTATAL ===== -->
+  <section class="panel panel-hidden" id="panel-estatal">
+    <h2 class="section-title">Tribunales laborales locales</h2>
+    <p class="section-desc">Cada entidad administra su propio Poder Judicial y, en su caso, Centro de Conciliación Laboral local. Elige un estado para generar enlaces de búsqueda directa hacia sus sitios oficiales.</p>
+    <div class="estado-select-row">
+      <select id="estadoSelect">
+        <option value="">— Selecciona un estado —</option>
+      </select>
+    </div>
+    <div class="estado-links" id="estadoLinks"></div>
+  </section>
+
+  <!-- ===== NOTICIAS ===== -->
+  <section class="panel panel-hidden" id="panel-noticias">
+    <h2 class="section-title">Últimas noticias</h2>
+    <p class="section-desc">Búsqueda de titulares recientes sobre tribunales laborales en México, vía un agregador externo. Puede fallar según la conexión o disponibilidad del servicio — en ese caso usa los enlaces de respaldo.</p>
+    <div class="news-controls">
+      <button class="action" id="btnFetchNews">Actualizar titulares</button>
+      <span id="newsStatus">Aún no se ha consultado.</span>
+    </div>
+    <div id="newsList"></div>
+  </section>
+
+  <!-- ===== MIS FUENTES ===== -->
+  <section class="panel panel-hidden" id="panel-misfuentes">
+    <h2 class="section-title">Mis fuentes guardadas</h2>
+    <p class="section-desc">Agrega enlaces propios (un tribunal local, un boletín estatal, un despacho, etc.). Se guardan en este navegador para tus próximas visitas.</p>
+    <div class="add-form">
+      <input type="text" id="fTitle" placeholder="Título (p. ej. Tribunal Laboral de Jalisco)">
+      <input type="text" id="fUrl" placeholder="https://...">
+      <textarea id="fNote" placeholder="Nota opcional"></textarea>
+      <button class="action" id="btnAddFuente">Guardar fuente</button>
+    </div>
+    <div id="fuentesList"></div>
+  </section>
+
+  <footer>Boletín Laboral MX — herramienta de referencia, no oficial ni afiliada al Poder Judicial de la Federación.</footer>
+</div>
+
+<script>
+/* ---------- Fecha sello ---------- */
+document.getElementById('stampDate').textContent = new Date().toLocaleDateString('es-MX', {day:'2-digit', month:'2-digit', year:'numeric'});
+
+/* ---------- Tabs ---------- */
+const tabs = document.querySelectorAll('.tab-btn');
+tabs.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.add('panel-hidden'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.remove('panel-hidden');
+  });
+});
+
+/* ---------- Federal sources ---------- */
+const federales = [
+  {tag:'DOF', name:'Diario Oficial de la Federación', desc:'Publicación de decretos, acuerdos y reformas en materia laboral. Búsqueda por fecha y dependencia.', url:'https://www.dof.gob.mx/'},
+  {tag:'CFCRL', name:'Centro Federal de Conciliación y Registro Laboral', desc:'Conciliación prejudicial federal, registro de sindicatos y contratos colectivos.', url:'https://www.gob.mx/cfcrl'},
+  {tag:'STPS', name:'Secretaría del Trabajo y Previsión Social', desc:'Comunicados, normativa e implementación de la reforma laboral.', url:'https://www.gob.mx/stps'},
+  {tag:'CJF', name:'Consejo de la Judicatura Federal', desc:'Administra los Tribunales Laborales del Poder Judicial de la Federación; acuerdos y boletines judiciales.', url:'https://www.cjf.gob.mx/'},
+  {tag:'SCJN', name:'Suprema Corte de Justicia de la Nación', desc:'Criterios, tesis y jurisprudencia relevante en materia laboral.', url:'https://www.scjn.gob.mx/'},
+  {tag:'DOF · Búsqueda', name:'Buscador avanzado del DOF', desc:'Filtra publicaciones por dependencia (p. ej. STPS) y rango de fechas.', url:'https://www.dof.gob.mx/busqueda_avanzada.php'}
+];
+const federalGrid = document.getElementById('federalGrid');
+federales.forEach(f=>{
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML = `<div class="tag">${f.tag}</div><h3>${f.name}</h3><p>${f.desc}</p><a class="btn" href="${f.url}" target="_blank" rel="noopener">Abrir sitio oficial →</a>`;
+  federalGrid.appendChild(card);
+});
+
+/* ---------- Estados ---------- */
+const estados = [
+  "Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua",
+  "Ciudad de México","Coahuila","Colima","Durango","Estado de México","Guanajuato","Guerrero",
+  "Hidalgo","Jalisco","Michoacán","Morelos","Nayarit","Nuevo León","Oaxaca","Puebla","Querétaro",
+  "Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala",
+  "Veracruz","Yucatán","Zacatecas"
+];
+const estadoSelect = document.getElementById('estadoSelect');
+estados.forEach(e=>{
+  const opt = document.createElement('option');
+  opt.value = e; opt.textContent = e;
+  estadoSelect.appendChild(opt);
+});
+const estadoLinksDiv = document.getElementById('estadoLinks');
+estadoSelect.addEventListener('change', ()=>{
+  const estado = estadoSelect.value;
+  if(!estado){ estadoLinksDiv.classList.remove('show'); return; }
+  const q1 = encodeURIComponent(`Tribunal Laboral Poder Judicial ${estado} site:gob.mx`);
+  const q2 = encodeURIComponent(`Tribunal Laboral ${estado} noticias`);
+  const q3 = encodeURIComponent(`Centro de Conciliación Laboral ${estado}`);
+  const links = [
+    {label:`Buscar en Google: sitio oficial del Tribunal Laboral de ${estado}`, url:`https://www.google.com/search?q=${q1}`},
+    {label:`Buscar noticias recientes sobre el Tribunal Laboral de ${estado}`, url:`https://www.google.com/search?q=${q2}&tbm=nws`},
+    {label:`Buscar el Centro de Conciliación Laboral local de ${estado}`, url:`https://www.google.com/search?q=${q3}`},
+    {label:`Buscar en Bing (alternativa)`, url:`https://www.bing.com/search?q=${q1}`}
+  ];
+  estadoLinksDiv.innerHTML = '';
+  links.forEach(l=>{
+    const a = document.createElement('a');
+    a.href = l.url; a.target='_blank'; a.rel='noopener';
+    a.innerHTML = `<span>${l.label}</span><span class="arrow">→</span>`;
+    estadoLinksDiv.appendChild(a);
+  });
+  estadoLinksDiv.classList.add('show');
+});
+
+/* ---------- Noticias (best-effort vía proxy público) ---------- */
+const btnFetchNews = document.getElementById('btnFetchNews');
+const newsStatus = document.getElementById('newsStatus');
+const newsList = document.getElementById('newsList');
+const NEWS_CACHE_KEY = 'news-cache';
+
+function renderFallback(reason){
+  newsList.innerHTML = `<div class="news-fallback">
+    No fue posible traer titulares automáticamente${reason ? ' ('+reason+')' : ''}. Usa estos accesos directos en su lugar:<br><br>
+    · <a href="https://news.google.com/search?q=tribunales%20laborales%20M%C3%A9xico&hl=es-419&gl=MX" target="_blank" rel="noopener">Google Noticias: tribunales laborales México</a><br>
+    · <a href="https://www.google.com/search?q=%22tribunal+laboral%22+OR+%22justicia+laboral%22+site:gob.mx&tbs=qdr:w" target="_blank" rel="noopener">Google: publicaciones recientes en sitios .gob.mx (última semana)</a><br>
+    · <a href="https://www.dof.gob.mx/busqueda_avanzada.php" target="_blank" rel="noopener">Buscador avanzado del DOF</a>
+  </div>`;
+}
+
+function renderNewsItems(items){
+  if(!items.length){ renderFallback('sin resultados'); return; }
+  newsList.innerHTML = '';
+  items.slice(0,12).forEach(it=>{
+    const div = document.createElement('div');
+    div.className='news-item';
+    const date = it.pubDate ? new Date(it.pubDate).toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'}) : '';
+    div.innerHTML = `<div class="meta">${[it.source, date].filter(Boolean).join(' · ')}</div><a href="${it.link}" target="_blank" rel="noopener">${it.title}</a>`;
+    newsList.appendChild(div);
+  });
+}
+
+async function fetchNews(){
+  newsStatus.textContent = 'Consultando...';
+  const rssUrl = 'https://news.google.com/rss/search?q=' + encodeURIComponent('tribunal laboral OR "justicia laboral" México') + '&hl=es-419&gl=MX&ceid=MX:es-419';
+  const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl);
+  try{
+    const res = await fetch(proxyUrl);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text = await res.text();
+    const xml = new DOMParser().parseFromString(text, 'text/xml');
+    const items = Array.from(xml.querySelectorAll('item')).map(it=>({
+      title: it.querySelector('title')?.textContent || 'Sin título',
+      link: it.querySelector('link')?.textContent || '#',
+      pubDate: it.querySelector('pubDate')?.textContent || '',
+      source: it.querySelector('source')?.textContent || ''
+    }));
+    if(items.length){
+      newsStatus.textContent = 'Actualizado: ' + new Date().toLocaleTimeString('es-MX');
+      renderNewsItems(items);
+      try{ await window.storage.set(NEWS_CACHE_KEY, JSON.stringify({items, ts: Date.now()}), false); }catch(e){}
+    } else {
+      throw new Error('sin items');
+    }
+  }catch(err){
+    newsStatus.textContent = 'No disponible en este momento.';
+    // intenta cargar caché previa
+    try{
+      const cached = await window.storage.get(NEWS_CACHE_KEY, false);
+      if(cached && cached.value){
+        const data = JSON.parse(cached.value);
+        newsStatus.textContent = 'Mostrando última copia guardada (' + new Date(data.ts).toLocaleString('es-MX') + ')';
+        renderNewsItems(data.items);
+        return;
+      }
+    }catch(e){}
+    renderFallback(err.message);
+  }
+}
+btnFetchNews.addEventListener('click', fetchNews);
+
+/* ---------- Mis fuentes (persistente) ---------- */
+const FUENTES_KEY = 'mis-fuentes';
+const fuentesList = document.getElementById('fuentesList');
+
+async function loadFuentes(){
+  try{
+    const res = await window.storage.get(FUENTES_KEY, false);
+    return res && res.value ? JSON.parse(res.value) : [];
+  }catch(e){ return []; }
+}
+async function saveFuentes(arr){
+  try{ await window.storage.set(FUENTES_KEY, JSON.stringify(arr), false); }catch(e){}
+}
+function renderFuentes(arr){
+  if(!arr.length){
+    fuentesList.innerHTML = '<p class="empty-msg">Aún no has guardado fuentes propias.</p>';
+    return;
+  }
+  fuentesList.innerHTML = '';
+  arr.forEach((f, idx)=>{
+    const div = document.createElement('div');
+    div.className='fuente-item';
+    div.innerHTML = `
+      <div>
+        <div class="fi-title">${f.title}</div>
+        ${f.note ? `<div class="fi-note">${f.note}</div>` : ''}
+        <a class="open" href="${f.url}" target="_blank" rel="noopener">${f.url}</a>
+      </div>
+      <button class="del" data-idx="${idx}" title="Eliminar">✕</button>
+    `;
+    fuentesList.appendChild(div);
+  });
+  fuentesList.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const arr2 = await loadFuentes();
+      arr2.splice(Number(btn.dataset.idx), 1);
+      await saveFuentes(arr2);
+      renderFuentes(arr2);
+    });
+  });
+}
+document.getElementById('btnAddFuente').addEventListener('click', async ()=>{
+  const title = document.getElementById('fTitle').value.trim();
+  let url = document.getElementById('fUrl').value.trim();
+  const note = document.getElementById('fNote').value.trim();
+  if(!title || !url){ alert('Escribe al menos un título y una URL.'); return; }
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  const arr = await loadFuentes();
+  arr.unshift({title, url, note});
+  await saveFuentes(arr);
+  renderFuentes(arr);
+  document.getElementById('fTitle').value='';
+  document.getElementById('fUrl').value='';
+  document.getElementById('fNote').value='';
+});
+
+/* ---------- Init ---------- */
+(async ()=>{
+  const arr = await loadFuentes();
+  renderFuentes(arr);
+})();
+</script>
+</body>
+</html>
