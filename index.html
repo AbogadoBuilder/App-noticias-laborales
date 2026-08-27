@@ -6,244 +6,258 @@
 <title>Boletín Laboral MX — Monitor de Tribunales Laborales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper: #e7dcc0;
-    --paper-dark: #dccfab;
-    --folder: #cdbb8e;
-    --ink: #221f19;
-    --ink-soft: #4a4536;
-    --green: #103d2e;
-    --green-light: #1c5a44;
-    --oxblood: #7a2e2a;
-    --brass: #a2802f;
-    --line: rgba(34,31,25,0.18);
-    --shadow: 0 8px 24px rgba(34,31,25,0.18);
+    --navy: #0d1b34;
+    --navy-2: #142a4d;
+    --navy-3: #1c3968;
+    --gold: #b08d46;
+    --gold-light: #d9bd7c;
+    --paper: #f6f4ef;
+    --panel: #ffffff;
+    --ink: #171f2e;
+    --ink-soft: #5a6274;
+    --line: #e1ddd2;
+    --shadow: 0 10px 30px rgba(13,27,52,0.09);
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:
-      radial-gradient(ellipse at top left, rgba(255,255,255,0.15), transparent 60%),
-      var(--paper);
+    background:var(--paper);
     color:var(--ink);
-    font-family:'Source Sans 3', sans-serif;
+    font-family:'Inter', sans-serif;
     min-height:100vh;
-    background-attachment:fixed;
   }
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    pointer-events:none;
-    opacity:0.05;
-    background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, transparent 3px);
-    mix-blend-mode:multiply;
-    z-index:0;
-  }
-  .wrap{max-width:980px; margin:0 auto; padding:28px 20px 80px; position:relative; z-index:1;}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 24px 90px;}
 
-  /* ===== Header ===== */
-  header{
-    display:flex; align-items:flex-start; justify-content:space-between;
-    gap:24px; padding-bottom:22px; border-bottom:3px double var(--ink);
-    margin-bottom:6px;
-  }
-  .masthead-eyebrow{
+  /* ===== Top identity bar ===== */
+  .id-bar{
+    background:var(--navy);
+    color:#cdd6e8;
     font-family:'IBM Plex Mono', monospace;
-    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--green); font-weight:600;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    padding:9px 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+  }
+  .id-bar span.gold{color:var(--gold-light);}
+
+  /* ===== Letterhead header ===== */
+  header{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#fff;
+    padding:44px 24px 34px;
+    margin:0 -24px 0;
+    position:relative;
+  }
+  .letterhead{
+    max-width:1000px; margin:0 auto;
+    display:flex; align-items:center; gap:26px; justify-content:space-between; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:18px;}
+  .emblem{width:64px; height:64px; flex-shrink:0;}
+  .brandtext .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--gold-light); margin-bottom:6px;
   }
   h1{
-    font-family:'Fraunces', serif;
-    font-weight:700; font-size:clamp(28px, 5vw, 42px);
-    margin:4px 0 6px; line-height:1.05; color:var(--ink);
+    font-family:'Playfair Display', serif;
+    font-weight:700; font-size:clamp(26px, 4.2vw, 38px);
+    margin:0 0 8px; line-height:1.08; color:#fff; letter-spacing:0.01em;
   }
   header p.sub{
-    margin:0; max-width:520px; color:var(--ink-soft); font-size:14.5px; line-height:1.5;
+    margin:0; max-width:460px; color:#aebada; font-size:14px; line-height:1.55;
   }
-  .stamp{
-    flex-shrink:0;
-    width:112px; height:112px;
-    border:2.5px solid var(--oxblood);
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    transform:rotate(-9deg);
-    color:var(--oxblood);
-    font-family:'IBM Plex Mono', monospace;
-    text-align:center;
-    position:relative;
-    opacity:0.88;
+  .updated-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--navy);
+    background:var(--gold-light);
+    border-radius:4px; padding:10px 16px; text-align:center; flex-shrink:0;
   }
-  .stamp::before{
-    content:"";
-    position:absolute; inset:6px;
-    border:1px solid var(--oxblood);
-    border-radius:50%;
-  }
-  .stamp .s1{font-size:9px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;}
-  .stamp .s2{font-size:13px; font-weight:600; margin:3px 0;}
-  .stamp .s3{font-size:8.5px; letter-spacing:0.08em;}
+  .updated-chip .lbl{display:block; font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.75; margin-bottom:3px;}
+  .updated-chip .val{font-weight:600; font-size:14px;}
+  .gold-rule{height:3px; background:linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold-light) 50%, var(--gold) 85%, transparent);}
 
   /* ===== Aviso ===== */
   .aviso{
-    margin:20px 0 28px; padding:14px 16px;
-    background:rgba(122,46,42,0.07);
-    border-left:3px solid var(--oxblood);
-    font-size:13.5px; color:var(--ink-soft); line-height:1.55;
+    margin:26px 0 30px; padding:16px 18px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:4px solid var(--navy-3);
+    border-radius:2px;
+    font-size:13.5px; color:var(--ink-soft); line-height:1.6;
+    box-shadow:var(--shadow);
   }
-  .aviso b{color:var(--oxblood);}
+  .aviso b{color:var(--navy);}
 
-  /* ===== Tabs (folder look) ===== */
-  .tabs{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+  /* ===== Nav (firm-style) ===== */
+  .tabs{
+    display:flex; gap:2px; margin-top:6px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
   .tab-btn{
     font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase;
-    background:var(--folder); color:var(--ink-soft);
-    border:1px solid var(--line); border-bottom:none;
-    padding:10px 18px 9px;
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    background:transparent; color:var(--ink-soft);
+    border:none; border-bottom:3px solid transparent;
+    padding:14px 20px;
     cursor:pointer;
-    border-radius:6px 6px 0 0;
-    position:relative; top:1px;
-    transition:background .15s, color .15s;
+    transition:color .15s, border-color .15s;
   }
-  .tab-btn:hover{background:#d8c89c;}
-  .tab-btn.active{
-    background:var(--paper);
-    color:var(--ink);
-    font-weight:600;
-    box-shadow:0 -3px 0 var(--green) inset;
-  }
+  .tab-btn:hover{color:var(--navy);}
+  .tab-btn.active{color:var(--navy); font-weight:600; border-bottom-color:var(--gold);}
+
   .panel{
-    background:var(--paper);
+    background:var(--panel);
     border:1px solid var(--line);
-    border-radius:0 6px 6px 6px;
-    padding:26px 24px;
+    border-top:none;
+    padding:30px 28px;
     box-shadow:var(--shadow);
   }
   .panel-hidden{display:none;}
 
   h2.section-title{
-    font-family:'Fraunces', serif; font-size:20px; font-weight:600;
-    margin:0 0 4px; color:var(--green);
+    font-family:'Playfair Display', serif; font-size:21px; font-weight:600;
+    margin:0 0 4px; color:var(--navy);
   }
-  p.section-desc{margin:0 0 18px; color:var(--ink-soft); font-size:13.5px;}
+  p.section-desc{margin:0 0 20px; color:var(--ink-soft); font-size:13.5px; max-width:640px;}
 
   /* ===== Cards ===== */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:14px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(255px,1fr)); gap:16px;}
   .card{
-    background:var(--paper-dark);
+    background:var(--paper);
     border:1px solid var(--line);
-    border-radius:8px;
-    padding:16px;
-    display:flex; flex-direction:column; gap:8px;
-    position:relative;
+    border-top:3px solid var(--gold);
+    border-radius:2px;
+    padding:18px;
+    display:flex; flex-direction:column; gap:9px;
   }
   .card .tag{
-    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--brass); font-weight:600;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--navy-3); font-weight:600;
   }
-  .card h3{font-family:'Fraunces', serif; font-size:16.5px; margin:0; color:var(--ink); font-weight:600;}
-  .card p{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.45; flex-grow:1;}
+  .card h3{font-family:'Playfair Display', serif; font-size:17px; margin:0; color:var(--ink); font-weight:600;}
+  .card p{margin:0; font-size:12.8px; color:var(--ink-soft); line-height:1.5; flex-grow:1;}
   .card a.btn{
     align-self:flex-start;
     font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:600;
-    color:#fff; background:var(--green); text-decoration:none;
-    padding:7px 12px; border-radius:5px; letter-spacing:0.03em;
-    transition:background .15s;
+    color:var(--navy); background:transparent; text-decoration:none;
+    padding:8px 0 0; letter-spacing:0.03em;
+    border-top:1px solid var(--line); width:100%; margin-top:4px;
+    display:flex; justify-content:space-between; align-items:center;
   }
-  .card a.btn:hover{background:var(--green-light);}
+  .card a.btn:hover{color:var(--gold);}
 
   /* ===== Estatal ===== */
   .estado-select-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px;}
   select, input[type=text], textarea{
-    font-family:'Source Sans 3', sans-serif; font-size:14px;
-    padding:9px 12px; border:1px solid var(--line); border-radius:6px;
+    font-family:'Inter', sans-serif; font-size:14px;
+    padding:10px 13px; border:1px solid var(--line); border-radius:3px;
     background:#fff; color:var(--ink);
   }
-  select{min-width:220px; cursor:pointer;}
+  select{min-width:240px; cursor:pointer;}
+  select:focus, input:focus, textarea:focus{outline:2px solid var(--navy-3); outline-offset:1px;}
   .estado-links{display:none; flex-direction:column; gap:10px; margin-top:8px;}
   .estado-links.show{display:flex;}
   .estado-links a{
     display:flex; align-items:center; justify-content:space-between;
-    background:var(--paper-dark); border:1px solid var(--line); border-radius:7px;
-    padding:12px 14px; text-decoration:none; color:var(--ink); font-size:13.8px;
+    background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--navy-3);
+    border-radius:2px; padding:13px 16px; text-decoration:none; color:var(--ink); font-size:13.8px;
   }
-  .estado-links a span.arrow{font-family:'IBM Plex Mono', monospace; color:var(--green); font-weight:700;}
-  .estado-links a:hover{background:#e0d3ac;}
+  .estado-links a span.arrow{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-weight:700;}
+  .estado-links a:hover{background:#efeade;}
 
   /* ===== Noticias ===== */
-  .news-controls{display:flex; gap:10px; align-items:center; margin-bottom:16px; flex-wrap:wrap;}
+  .news-controls{display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap;}
   button.action{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
-    background:var(--green); color:#fff; border:none; border-radius:6px;
-    padding:9px 16px; cursor:pointer; letter-spacing:0.03em;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+    background:var(--navy); color:#fff; border:none; border-radius:3px;
+    padding:10px 18px; cursor:pointer; letter-spacing:0.05em; text-transform:uppercase;
   }
-  button.action:hover{background:var(--green-light);}
-  button.action.secondary{background:transparent; color:var(--oxblood); border:1px solid var(--oxblood);}
-  button.action.secondary:hover{background:rgba(122,46,42,0.08);}
+  button.action:hover{background:var(--navy-3);}
   #newsStatus{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);}
   .news-item{
-    border-bottom:1px solid var(--line); padding:14px 0;
+    border-bottom:1px solid var(--line); padding:15px 0;
   }
   .news-item:last-child{border-bottom:none;}
   .news-item .meta{
-    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--brass);
-    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--navy-3);
+    text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;
   }
-  .news-item a{color:var(--ink); font-weight:600; text-decoration:none; font-size:14.5px; line-height:1.4;}
-  .news-item a:hover{text-decoration:underline; color:var(--green);}
+  .news-item a{color:var(--ink); font-weight:600; text-decoration:none; font-size:14.5px; line-height:1.4; font-family:'Playfair Display', serif;}
+  .news-item a:hover{color:var(--gold);}
   .news-fallback{
-    background:rgba(16,61,46,0.06); border-radius:8px; padding:16px; font-size:13.5px;
-    color:var(--ink-soft); line-height:1.6;
+    background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--navy-3);
+    border-radius:2px; padding:18px; font-size:13.5px;
+    color:var(--ink-soft); line-height:1.7;
   }
-  .news-fallback a{color:var(--green); font-weight:600;}
+  .news-fallback a{color:var(--navy); font-weight:600;}
 
   /* ===== Mis fuentes ===== */
   .add-form{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;
   }
   .add-form input{width:100%;}
   .add-form textarea{grid-column:1/-1; resize:vertical; min-height:44px;}
   .add-form button{grid-column:1/-1; justify-self:start;}
   .fuente-item{
     display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
-    background:var(--paper-dark); border:1px solid var(--line); border-radius:8px;
-    padding:13px 14px; margin-bottom:10px;
+    background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--gold);
+    border-radius:2px; padding:14px 16px; margin-bottom:10px;
   }
-  .fuente-item .fi-title{font-weight:600; font-size:14.5px;}
+  .fuente-item .fi-title{font-family:'Playfair Display', serif; font-weight:600; font-size:15px;}
   .fuente-item .fi-note{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
-  .fuente-item a.open{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--green); text-decoration:none; font-weight:600;}
+  .fuente-item a.open{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--navy-3); text-decoration:none; font-weight:600;}
   .fuente-item button.del{
-    background:none; border:none; color:var(--oxblood); cursor:pointer; font-size:16px; line-height:1;
+    background:none; border:none; color:#8a3b3b; cursor:pointer; font-size:16px; line-height:1;
     padding:2px 4px;
   }
   .empty-msg{color:var(--ink-soft); font-size:13.5px; font-style:italic;}
 
   footer{
-    text-align:center; margin-top:32px; font-size:11.5px; color:var(--ink-soft);
-    font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;
+    text-align:center; margin-top:36px; font-size:11px; color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <div>
-      <div class="masthead-eyebrow">Expediente digital · Uso informativo</div>
-      <h1>Boletín Laboral MX</h1>
-      <p class="sub">Directorio y monitor de fuentes oficiales sobre tribunales laborales federales y locales en México: publicaciones, acuerdos y sitios de consulta de expedientes.</p>
-    </div>
-    <div class="stamp">
-      <div>
-        <div class="s1">Consultado</div>
-        <div class="s2" id="stampDate">--/--/----</div>
-        <div class="s3">Boletín Laboral MX</div>
+<div class="id-bar">
+  <span>Boletín Laboral MX <span class="gold">·</span> Directorio de fuentes oficiales</span>
+  <span>Federal <span class="gold">|</span> 32 entidades federativas <span class="gold">|</span> Uso informativo</span>
+</div>
+
+<header>
+  <div class="letterhead">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" stroke="#d9bd7c" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="25" stroke="#d9bd7c" stroke-width="1"/>
+        <line x1="32" y1="14" x2="32" y2="44" stroke="#d9bd7c" stroke-width="1.5"/>
+        <line x1="18" y1="22" x2="46" y2="22" stroke="#d9bd7c" stroke-width="1.5"/>
+        <line x1="18" y1="22" x2="12" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
+        <line x1="18" y1="22" x2="24" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
+        <path d="M12 34a6 6 0 0 0 12 0" stroke="#d9bd7c" stroke-width="1.2"/>
+        <line x1="46" y1="22" x2="40" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
+        <line x1="46" y1="22" x2="52" y2="34" stroke="#d9bd7c" stroke-width="1.2"/>
+        <path d="M40 34a6 6 0 0 0 12 0" stroke="#d9bd7c" stroke-width="1.2"/>
+        <line x1="26" y1="46" x2="38" y2="46" stroke="#d9bd7c" stroke-width="1.5"/>
+        <line x1="32" y1="44" x2="32" y2="46" stroke="#d9bd7c" stroke-width="1.5"/>
+      </svg>
+      <div class="brandtext">
+        <div class="eyebrow">Justicia laboral · México</div>
+        <h1>Boletín Laboral MX</h1>
+        <p class="sub">Directorio institucional de tribunales laborales federales y locales: publicaciones, acuerdos y canales de consulta oficiales.</p>
       </div>
     </div>
-  </header>
+    <div class="updated-chip">
+      <span class="lbl">Consultado</span>
+      <span class="val" id="stampDate">--/--/----</span>
+    </div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<div class="wrap">
 
   <div class="aviso">
     <b>Aviso importante:</b> por seguridad de los navegadores, los sitios de gobierno (.gob.mx) no permiten que esta página lea su contenido automáticamente ni lo muestre incrustado. Esta herramienta funciona como <b>directorio y monitor de enlaces oficiales</b> — te lleva directo a la fuente, y en la pestaña "Noticias" intenta traer titulares recientes cuando el servicio de terceros está disponible. Siempre confirma cualquier plazo, notificación o acuerdo directamente en el sitio oficial correspondiente. Esto no constituye asesoría legal.
@@ -330,7 +344,7 @@ const federalGrid = document.getElementById('federalGrid');
 federales.forEach(f=>{
   const card = document.createElement('div');
   card.className='card';
-  card.innerHTML = `<div class="tag">${f.tag}</div><h3>${f.name}</h3><p>${f.desc}</p><a class="btn" href="${f.url}" target="_blank" rel="noopener">Abrir sitio oficial →</a>`;
+  card.innerHTML = `<div class="tag">${f.tag}</div><h3>${f.name}</h3><p>${f.desc}</p><a class="btn" href="${f.url}" target="_blank" rel="noopener"><span>Abrir sitio oficial</span><span>→</span></a>`;
   federalGrid.appendChild(card);
 });
 
@@ -422,7 +436,6 @@ async function fetchNews(){
     }
   }catch(err){
     newsStatus.textContent = 'No disponible en este momento.';
-    // intenta cargar caché previa
     try{
       const cached = await window.storage.get(NEWS_CACHE_KEY, false);
       if(cached && cached.value){
